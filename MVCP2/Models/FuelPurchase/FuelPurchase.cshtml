@@ -1,0 +1,147 @@
+﻿@model IEnumerable<MVCP2.Models.FuelPurchase.FuelPurchaseDTO>
+@{
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@3.1.5/css/dataTables.bootstrap5.min.css" />
+
+<style>
+    #fuelPurchaseTable th,
+    #fuelPurchaseTable td {
+        white-space: nowrap;
+        padding: 4px 8px;
+    }
+</style>
+
+<div class="container-fluid mt-3">
+    @await Html.PartialAsync("~/FrontendPages/ToolBar.cshtml")
+    <table id="fuelPurchaseTable" class="table table-striped table-bordered table-hover table-sm align-middle w-100">
+        <thead class="table-dark">
+            <tr>
+                <th>Edit</th>
+                <th>Delete</th>
+                <th>Id</th>
+                <th>VehicleId</th>
+                <th>GRNNo</th>
+                <th>FuelDate</th>
+                <th>Liter</th>
+                <th>PerLiter</th>
+                <th>PumpName</th>
+                <th>FuelIncharge</th>
+                <th>TotalPrice</th>
+                <th>VehicleName</th>
+                <th>LedgerId</th>
+                <th>VoucherId</th>
+                <th>VendorId</th>
+                <th>BalanceGRNQty</th>
+                <th>VehicledId1</th>
+                <th>VehicledId2</th>
+                <th>VehicledId3</th>
+                <th>VehicledId4</th>
+                <th>Quantity1</th>
+                <th>Quantity2</th>
+                <th>Quantity3</th>
+                <th>Quantity4</th>
+                <th>TotalQuantity</th>
+                <th>SiteId</th>
+                <th>InvoiceId</th>
+                <th>InvoiceDate</th>
+                <th>InvQty</th>
+                <th>InvAmt</th>
+                <th>SortageQty</th>
+                <th>CreditAmount</th>
+                <th>InvoiceNo</th>
+                <th>ShortageAmount</th>
+                <th>EffectiveDate</th>
+                <th>DiscountRate</th>
+                <th>TransportationRate</th>
+                <th>NetRatePerKL</th>
+                <th>GrossAmount</th>
+                <th>NetPassingAmount</th>
+                <th>DensityOnInvoice</th>
+                <th>DensityOnSite</th>
+                <th>RatePerKL</th>
+                <th>InsertUserId</th>
+                <th>UpdateUserId</th>
+                <th>InsertDate</th>
+                <th>UpdateDate</th>
+                <th>VendorTransId</th>
+                <th>WorkSiteId</th>
+                <th>ShortageAmtTrans</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><button type="button" class="btn btn-sm btn-outline-primary edit-fuel-purchase" data-id="@item.Id">Edit</button></td>
+                    <td><button type="button" class="btn btn-sm btn-outline-danger delete-fuel-purchase" data-id="@item.Id">Delete</button></td>
+                    <td>@item.Id</td>
+                    <td>@item.VehicleId</td>
+                    <td>@item.GRNNo</td>
+                    <td>@item.FuelDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Liter</td>
+                    <td>@item.PerLiter</td>
+                    <td>@item.PumpName</td>
+                    <td>@item.FuelIncharge</td>
+                    <td>@item.TotalPrice</td>
+                    <td>@item.VehicleName</td>
+                    <td>@item.LedgerId</td>
+                    <td>@item.VoucherId</td>
+                    <td>@item.VendorId</td>
+                    <td>@item.BalanceGRNQty</td>
+                    <td>@item.VehicledId1</td>
+                    <td>@item.VehicledId2</td>
+                    <td>@item.VehicledId3</td>
+                    <td>@item.VehicledId4</td>
+                    <td>@item.Quantity1</td>
+                    <td>@item.Quantity2</td>
+                    <td>@item.Quantity3</td>
+                    <td>@item.Quantity4</td>
+                    <td>@item.TotalQuantity</td>
+                    <td>@item.SiteId</td>
+                    <td>@item.InvoiceId</td>
+                    <td>@item.InvoiceDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.InvQty</td>
+                    <td>@item.InvAmt</td>
+                    <td>@item.SortageQty</td>
+                    <td>@item.CreditAmount</td>
+                    <td>@item.InvoiceNo</td>
+                    <td>@item.ShortageAmount</td>
+                    <td>@item.EffectiveDate</td>
+                    <td>@item.DiscountRate</td>
+                    <td>@item.TransportationRate</td>
+                    <td>@item.NetRatePerKL</td>
+                    <td>@item.GrossAmount</td>
+                    <td>@item.NetPassingAmount</td>
+                    <td>@item.DensityOnInvoice</td>
+                    <td>@item.DensityOnSite</td>
+                    <td>@item.RatePerKL</td>
+                    <td>@item.InsertUserId</td>
+                    <td>@item.UpdateUserId</td>
+                    <td>@item.InsertDate?.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@item.UpdateDate?.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@item.VendorTransId</td>
+                    <td>@item.WorkSiteId</td>
+                    <td>@item.ShortageAmtTrans</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @await Html.PartialAsync("~/FrontendPages/EditDialog.cshtml")
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/datatables.net@3.1.7/js/dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@3.1.5/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#fuelPurchaseTable').DataTable({
+                pageLength: 25,
+                lengthMenu: [10, 25, 50, 100],
+                scrollX: true,
+                order: [[0, 'desc']]
+            });
+        });
+    </script>
+}
